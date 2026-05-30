@@ -1,0 +1,59 @@
+﻿@model List<Employee>
+<div>
+    <a class="btn btn-primary" asp-controller="Employee" asp-action="Create">Create</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">FullAdress</th>
+                <th scope="col">Position</th>
+                <th scope="col">Image</th>
+                <th scope="col">Deleted Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Employee employee in Model)
+            {
+                <tr>
+                    <th scope="row">@employee.Id</th>
+                    <td>@employee.Name</td>
+                    <td>@employee.FullAdress</td>
+                    <td>@employee.Position.Name</td>
+                    <td>
+                        <img height="60px" weight="60px" src="~/uploads/employees/@employee.ImageUrl" />
+                    </td>
+                    <td>
+                        @if (!employee.IsDeleted)
+                        {
+                            <span class="text-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!employee.IsDeleted)
+                        {
+                            <form asp-controller="Employee" asp-action="Delete" asp-route-id="@employee.Id">
+                                <button class="btn btn-danger">Delete</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Employee" asp-action="Restore" asp-route-id="@employee.Id">
+                                <button class="btn btn-success">Restore</button>
+                            </form>
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="Employee" asp-action="Update" asp-route-id="@employee.Id" class="btn btn-warning">Update</a>
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+</div>

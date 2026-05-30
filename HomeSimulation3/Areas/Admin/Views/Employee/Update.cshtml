@@ -1,0 +1,33 @@
+﻿@model UpdateEmployeeVM
+<div>
+    <h2>Update Employee</h2>
+    <form asp-controller="Employee" asp-action="Update" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="exampleInputEmail1">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter name">
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Surname</label>
+            <input asp-for="FullAdress" type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter fulladress">
+            <span class="text-danger" asp-validation-for="FullAdress"></span>
+        </div>
+        <div class="form-group">
+            <label for="exampleFormControlSelect1">Example select</label>
+            <select asp-for="PositionId" class="form-control" id="exampleFormControlSelect1">
+                <option selected disabled>Select</option>
+                @foreach (Position position in ViewBag.Positions)
+                {
+                    <option value="@position.Id">@position.Name</option>
+                }
+            </select>
+            <span class="text-danger" asp-validation-for="PositionId"></span>
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Select Image</label>
+            <input asp-for="ImageFile" class="form-control" type="file" id="formFile">
+            <span class="text-danger" asp-validation-for="ImageFile"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
